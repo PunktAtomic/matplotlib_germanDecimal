@@ -1328,6 +1328,7 @@ class Axis(martist.Artist):
                 if mtransforms._interval_contains_close(interval_t, loc_t):
                     ticks_to_draw.append(tick)
 
+        ticks_to_draw = [element.replace(".",",") for element in ticks_to_draw]
         return ticks_to_draw
 
     def _get_ticklabel_bboxes(self, ticks, renderer):
